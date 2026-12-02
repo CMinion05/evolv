@@ -1,0 +1,13 @@
+spring:
+  application.name: evolv
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/evolv}
+    username: ${DB_USER:evolv}
+    password: ${DB_PASSWORD:evolv}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+  flyway.enabled: true
+management:
+  endpoints.web.exposure.include: health,info,prometheus
+  endpoint.health.probes.enabled: true
